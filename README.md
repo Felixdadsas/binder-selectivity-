@@ -19,7 +19,7 @@ This repository asks the prior question:
 Target pair: human **BNP-32** (B-type natriuretic peptide) and human **ANP(1-28)**
 (atrial natriuretic peptide). They share the 17-membered disulfide ring and a
 conserved `FGG/FGR...MDRI` core, and differ elsewhere. Reference experimental
-structures: **7BRH** (BNP) and **1YK1** (ANP). At 28–32 residues each, a meaningful
+structures: **1YK1** (BNP, with NPR-C) and **7BRH** (ANP, with NPR-A). At 28–32 residues each, a meaningful
 number of designs fits inside a hobby compute budget.
 
 A third, **scrambled** target (`targets/scr.yaml`) is the negative control: same
@@ -106,10 +106,12 @@ analysis/    scripts: cross-scoring table, Δ distribution, noise floor, ipSAE
 
 - [x] Target specs written and validated with `boltzgen check`
 - [x] Pipeline runs end to end on an A100 40 GB; timing and cost measured
-- [ ] Noise-floor batch (2 × 20 designs on the same target) — **next step**
-- [ ] Full batch: 60 designs × 3 targets
-- [ ] Cross-scoring table and Δ distribution
-- [ ] ipSAE recomputed from PAE output
+- [x] Noise-floor batch (2 x 20 designs, same target, different seeds)
+- [x] Full batch: 60 designs x 3 targets (180 total)
+- [x] Calibration on an external benchmark with known binding outcomes
+- [x] Contact-frequency analysis - initial geometric hypothesis not supported
+- [ ] Cross-scoring table and delta distribution
+- [ ] ipSAE recomputed from PAE output for this project's own designs
 
 ## 7. References
 
